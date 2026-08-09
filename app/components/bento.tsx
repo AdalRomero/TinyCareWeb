@@ -3,54 +3,64 @@ import '../css/bento.css'
 export default function Bento() {
   return (
     <section className="bento">
-      {/* Card grande: destacado principal */}
-      <div className="bento-cell bento-cell--lg">
-        <h3>Resumen general</h3>
+      {/* Fila 1: card dominante + acompañante angosta */}
+      <div className="bento-cell bento-cell--lg bento-span-3">
+        <h3>Monitoreo inteligente</h3>
         <p>
-          Lorem ipsum dolor sit amet consectetur adipisicing elit.
-          Obcaecati, voluptate?
+          Sensores biomédicos no invasivos (MAX30102, MLX90614, MPU6050 y
+          banda piezoeléctrica) integrados en una prenda cómoda, que
+          transmiten los datos en tiempo real vía Bluetooth a la app de
+          los padres.
         </p>
       </div>
 
-      {/* Stat numérico */}
       <div className="bento-cell">
-        <span className="bento-stat-number">24</span>
-        <span className="bento-stat-label">Etiqueta</span>
-      </div>
-
-      {/* Ícono / label corto */}
-      <div className="bento-cell bento-icon-cell">
-        <span>Aa</span>
-      </div>
-
-      {/* Leyenda de estados, ocupa 2 filas */}
-      <div className="bento-cell bento-cell--tall">
-        <div className="bento-legend-item">
-          <span className="bento-dot bento-dot--ok" />
-          Estado saludable
+        <span className="bento-certs-title">Cumplimiento normativo</span>
+        <div className="bento-cert-item">
+          <span className="bento-cert-check">✓</span>
+          Clase II COFEPRIS
         </div>
-        <div className="bento-legend-item">
-          <span className="bento-dot bento-dot--warn" />
-          Requiere atención
+        <div className="bento-cert-item">
+          <span className="bento-cert-check">✓</span>
+          NOM-241-SSA1-2021
         </div>
-        <div className="bento-legend-item">
-          <span className="bento-dot bento-dot--alert" />
-          Estado crítico
+        <div className="bento-cert-item">
+          <span className="bento-cert-check">✓</span>
+          ISO 13485:2016
         </div>
       </div>
 
-      {/* Otro stat */}
-      <div className="bento-cell">
-        <span className="bento-stat-number">99</span>
-        <span className="bento-stat-label">Etiqueta</span>
+      {/* Fila 2: card ancha + columna apilada */}
+      <div className="bento-cell bento-span-3">
+        <span className="bento-combo-label">
+          Monitorea en tiempo real los parámetros clave de la salud del bebé
+        </span>
+        <div className="bento-tags">
+          <span className="bento-tag">Oxigenación</span>
+          <span className="bento-tag">Ritmo cardíaco</span>
+          <span className="bento-tag">Calidad del sueño</span>
+        </div>
+
+        <div className="bento-inline-impact">
+          <p>
+            En México se estiman <strong style={{ color: 'var(--text)' }}>245 casos al año</strong> de
+            muerte de cuna, ligados a factores prevenibles con monitoreo oportuno.
+          </p>
+        </div>
       </div>
 
-      {/* Card ancha con líneas de contenido */}
-      <div className="bento-cell bento-cell--wide bento-lines">
-        <div className="bento-line" />
-        <div className="bento-line" />
-        <div className="bento-line" />
+      <div className="bento-stack">
+        <div className="bento-cell bento-icon-cell">
+          <span>TPU / Silicona</span>
+          <span className="bento-stat-label">Materiales biocompatibles</span>
+        </div>
+
+        <div className="bento-cell bento-icon-cell">
+          <span>BLE</span>
+          <span className="bento-stat-label">Transmisión en tiempo real</span>
+        </div>
       </div>
+
     </section>
   )
 }

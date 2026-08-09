@@ -9,15 +9,16 @@ export default function Hero() {
   return (
     <section className="hero">
       <div className="hero-content">
-        <span className="hero-eyebrow">TinyPulse</span>
-        <h1>Título principal</h1>
+        <span className="hero-eyebrow">TinyCare</span>
+        <h1>Cuidando a tu bebé, en cada latido</h1>
         <p>
-          Lorem ipsum dolor sit amet consectetur adipisicing elit.
-          Obcaecati, voluptate?
+          TinyCare es una prenda inteligente de monitoreo no invasivo que
+          vigila en tiempo real la oxigenación, el ritmo cardíaco y la
+          calidad del sueño de tu bebé, brindando tranquilidad a los padres.
         </p>
 
         <button className="hero-readmore">
-          Read More <span>&rarr;</span>
+          Conoce más <span>&rarr;</span>
         </button>
 
         <div className="hero-dots">
@@ -32,7 +33,7 @@ export default function Hero() {
       </div>
 
       <div className="hero-media">
-        {/* Reemplaza este placeholder con tu propia ilustración/imagen */}
+        {/* Reemplaza con la foto/ilustración de la prenda TinyCare */}
         <span>Imagen / ilustración aquí</span>
       </div>
     </section>

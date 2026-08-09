@@ -10,17 +10,20 @@ const CARDS: ExploreCard[] = [
   {
     number: '01',
     title: 'Monitoreo',
-    description: 'Lorem ipsum dolor sit amet consectetur adipisicing elit.',
+    description:
+      'Con nuestro sistema de monitoreo inteligente conocemos el estado de tu bebé en todo momento: ritmo cardíaco, oxigenación y calidad del sueño.',
   },
   {
     number: '02',
-    title: 'Alertas',
-    description: 'Lorem ipsum dolor sit amet consectetur adipisicing elit.',
+    title: 'Fabricación Textil',
+    description:
+      'Creamos las prendas más cómodas y de calce perfecto para tu bebé, con materiales biocompatibles, lavables e hipoalergénicos.',
   },
   {
     number: '03',
-    title: 'Reportes',
-    description: 'Lorem ipsum dolor sit amet consectetur adipisicing elit.',
+    title: 'Seguridad Familiar',
+    description:
+      'Reportes diarios, monitoreo constante y alertas preparadas para que tu bebé esté seguro y tú tranquilo.',
   },
 ]
 
@@ -29,13 +32,13 @@ export default function Explore() {
     <section className="explore">
       <div className="explore-header">
         <div className="explore-title">
-          <h2>Elige tu categoría</h2>
+          <h2>Qué hacemos</h2>
           <p>
-            Lorem ipsum dolor sit amet consectetur adipisicing elit.
-            Obcaecati, voluptate?
+            TinyCare combina tecnología wearable y una app intuitiva para
+            acompañar a los padres primerizos en el cuidado diario del bebé.
           </p>
         </div>
-        <span className="explore-count">01 / Categorías</span>
+        <span className="explore-count">01 / Servicios</span>
       </div>
 
       <div className="explore-divider" />
@@ -52,7 +55,7 @@ export default function Explore() {
               <div className="explore-card-media">Ilustración aquí</div>
               <h3>{card.title}</h3>
               <p>{card.description}</p>
-              <button className="explore-card-btn">Explorar</button>
+              <button className="explore-card-btn">Saber más</button>
             </div>
           ))}
         </div>

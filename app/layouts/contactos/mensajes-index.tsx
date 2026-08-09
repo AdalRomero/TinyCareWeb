@@ -16,15 +16,15 @@ export default function Contact() {
             <div className="contact-rows">
               <div className="contact-row">
                 <span className="contact-row-icon">@</span>
-                <span>hola@tinypulse.io</span>
+                <span>[EMAIL_ADDRESS]</span>
               </div>
               <div className="contact-row">
                 <span className="contact-row-icon">⌂</span>
-                <span>Dirección de ejemplo 123</span>
+                <span>Puerto Peñasco, Sonora, México</span>
               </div>
               <div className="contact-row">
                 <span className="contact-row-icon">☎</span>
-                <span>+00 000 000 0000</span>
+                <span>+52 000 000 0000</span>
               </div>
             </div>
           </div>
@@ -35,10 +35,13 @@ export default function Contact() {
           <div className="contact-card">
             <form
               className="contact-form"
-              onSubmit={(e) => e.preventDefault()}
+              action="https://formsubmit.co/d613d07498b3d93418e773319e1a0d29"
+              method="POST"
             >
-              <input type="text" placeholder="Tu nombre*" required />
-              <textarea placeholder="Escribe tu mensaje..." required />
+              <input type="hidden" name="_subject" value="¡Nuevo mensaje de TinyCare!" />
+              <input type="hidden" name="_captcha" value="false" />
+              <input type="text" name="name" placeholder="Tu nombre*" required />
+              <textarea name="message" placeholder="Escribe tu mensaje..." required />
               <button className="contact-form-submit" type="submit">
                 Enviar mensaje
               </button>
