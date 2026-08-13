@@ -1,0 +1,111 @@
+/*
+ * index.css — Entry point de estilos para TinyCare.
+ * Configura Tailwind CSS v4 con los tokens de marca,
+ * Google Fonts, y keyframes custom para animaciones.
+ */
+
+/* ── Google Fonts ──────────────────────────────────────────────────── */
+@import url('https://fonts.googleapis.com/css2?family=Quicksand:wght@400;500;600;700&family=Inter:wght@400;500;600;700&display=swap');
+
+@import "tailwindcss";
+
+/* ── Theme — Design Tokens de TinyCare ─────────────────────────────
+   Tailwind v4 usa @theme para declarar tokens custom.
+   Todos los colores, radios y sombras de marca se definen aquí.
+   ─────────────────────────────────────────────────────────────────── */
+@theme {
+  /* Coral del logo → color de marca / headings */
+  --color-primary: #FB7185;
+  --color-primary-dark: #E11D48;
+  --color-primary-light: #FECDD3;
+
+  /* Teal del TC → acento de acción (botones, hover, links) */
+  --color-accent: #14B8A6;
+  --color-accent-dark: #0F766E;
+  --color-accent-light: #CCFBF1;
+
+  /* Azul suave del logo → apoyo visual */
+  --color-secondary: #CCE3F5;
+  --color-secondary-dark: #93C5FD;
+
+  /* Superficie y texto */
+  --color-surface: #FAF9F6;
+  --color-surface-glass: rgba(255, 255, 255, 0.72);
+  --color-text-base: #1E293B;
+  --color-text-muted: #64748B;
+
+  /* Tipografía */
+  --font-heading: 'Quicksand', system-ui, sans-serif;
+  --font-body: 'Inter', system-ui, sans-serif;
+
+  /* Radios */
+  --radius-card: 24px;
+  --radius-button: 9999px;
+
+  /* Sombras */
+  --shadow-card: 0 8px 32px rgba(44, 62, 80, 0.08);
+  --shadow-card-hover: 0 16px 48px rgba(44, 62, 80, 0.14);
+  --shadow-glow-accent: 0 0 40px rgba(20, 184, 166, 0.20);
+  --shadow-glow-primary: 0 0 40px rgba(251, 113, 133, 0.20);
+
+  /* Animaciones custom */
+  --animate-fade-in-up: fadeInUp 0.7s ease-out both;
+  --animate-fade-in: fadeIn 0.5s ease-out both;
+  --animate-pulse-gentle: pulseGentle 3s ease-in-out infinite;
+  --animate-float: float 6s ease-in-out infinite;
+  --animate-heartbeat: heartbeat 1.5s ease-in-out infinite;
+}
+
+/* ── Keyframes ─────────────────────────────────────────────────────── */
+
+@keyframes fadeInUp {
+  from {
+    opacity: 0;
+    transform: translateY(28px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes fadeIn {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+
+@keyframes pulseGentle {
+  0%, 100% { transform: scale(1); }
+  50% { transform: scale(1.03); }
+}
+
+@keyframes float {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-12px); }
+}
+
+@keyframes heartbeat {
+  0%, 100% { transform: scale(1); }
+  14% { transform: scale(1.12); }
+  28% { transform: scale(1); }
+  42% { transform: scale(1.08); }
+  56% { transform: scale(1); }
+}
+
+/* ── Base / Reset ──────────────────────────────────────────────────── */
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  font-family: var(--font-body);
+  color: var(--color-text-base);
+  background-color: #FFFFFF;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+h1, h2, h3, h4, h5, h6 {
+  font-family: var(--font-heading);
+}
