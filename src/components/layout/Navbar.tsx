@@ -1,20 +1,22 @@
 /**
  * Navbar.tsx — Barra de navegación principal de TinyCare.
- *
- * Diseño: Sticky con efecto glassmorphism (backdrop-blur + transparencia),
- * menú hamburguesa responsive para mobile, y botones CTA reutilizando <Button />.
- * 100% Tailwind utility classes, sin CSS custom.
+ * 
+ * Navegación limpia con scroll a las 3 secciones informativas principales.
  */
 
 import { useState } from 'react';
 import { NavLink } from 'react-router-dom';
 import Button from '../ui/Button.tsx';
-import type { NavLinkItem } from '../../types/index.ts';
 
-const NAV_ITEMS: NavLinkItem[] = [
-  { label: 'Inicio', path: '/' },
-  { label: 'Productos', path: '/productos' },
-  { label: 'Contacto', path: '/mensajes' },
+interface NavItem {
+  label: string;
+  href: string;
+}
+
+const NAV_ITEMS: NavItem[] = [
+  { label: 'Inicio', href: '#prenda' },
+  { label: 'Producto', href: '#sensores' },
+  { label: 'Contacto', href: '#contacto' },
 ];
 
 export default function Navbar() {
@@ -59,31 +61,23 @@ export default function Navbar() {
       {/* ── Links — Desktop ───────────────────────────────────── */}
       <div className="hidden md:flex items-center gap-8">
         {NAV_ITEMS.map((item) => (
-          <NavLink
+          <a
             key={item.label}
-            to={item.path}
-            end={item.path === '/'}
-            className={({ isActive }) =>
-              `relative text-base font-semibold transition-colors duration-200 
-               ${isActive
-                ? 'text-text-base after:absolute after:left-0 after:right-0 after:-bottom-1.5 after:h-[3px] after:rounded-full after:bg-accent'
-                : 'text-text-muted hover:text-accent'
-              }`
-            }
+            href={item.href}
+            className="text-base font-semibold text-text-muted hover:text-accent transition-colors duration-200"
           >
             {item.label}
-          </NavLink>
+          </a>
         ))}
       </div>
 
       {/* ── CTA Buttons — Desktop ─────────────────────────────── */}
       <div className="hidden md:flex items-center gap-3">
-        <Button variant="ghost" size="sm">
-          Iniciar sesión
-        </Button>
-        <Button variant="secondary" size="sm">
-          Registrarse
-        </Button>
+        <a href="#contacto">
+          <Button variant="secondary" size="sm">
+            Darnos tu Opinión
+          </Button>
+        </a>
       </div>
 
       {/* ── Hamburguesa — Mobile ──────────────────────────────── */}
@@ -130,22 +124,19 @@ export default function Navbar() {
         `}
       >
         {NAV_ITEMS.map((item) => (
-          <NavLink
+          <a
             key={item.label}
-            to={item.path}
-            end={item.path === '/'}
+            href={item.href}
             onClick={() => setMobileOpen(false)}
-            className={({ isActive }) =>
-              `text-lg font-semibold transition-colors duration-200
-               ${isActive ? 'text-accent' : 'text-text-muted hover:text-accent'}`
-            }
+            className="text-lg font-semibold text-text-muted hover:text-accent transition-colors duration-200"
           >
             {item.label}
-          </NavLink>
+          </a>
         ))}
         <div className="flex gap-3 mt-2">
-          <Button variant="ghost" size="sm">Iniciar sesión</Button>
-          <Button variant="secondary" size="sm">Registrarse</Button>
+          <a href="#contacto" onClick={() => setMobileOpen(false)}>
+            <Button variant="secondary" size="sm">Darnos tu Opinión</Button>
+          </a>
         </div>
       </div>
     </nav>
