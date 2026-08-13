@@ -114,10 +114,10 @@ export default function HeroSection() {
           }}
         >
           <a
-            href="#productos"
+            href="#prenda"
             className="group inline-flex items-center justify-center gap-2 bg-[#2D2D2D] text-white font-heading font-bold text-base px-8 py-4 rounded-full shadow-lg hover:bg-[#1a1a1a] hover:shadow-xl hover:scale-105 active:scale-95 transition-all duration-300"
           >
-            Explorar Productos
+            Explorar Prenda
             <svg
               className="w-4 h-4 transition-transform duration-300 group-hover:translate-x-1"
               fill="none"
@@ -130,10 +130,10 @@ export default function HeroSection() {
           </a>
 
           <a
-            href="#nosotros"
-            className="inline-flex items-center justify-center gap-2 bg-white/30 backdrop-blur-sm text-white font-heading font-bold text-base px-8 py-4 rounded-full border-2 border-white/40 hover:bg-white/50 hover:scale-105 active:scale-95 transition-all duration-300"
+            href="#sensores"
+            className="inline-flex items-center justify-center gap-2 bg-white/30 backdrop-blur-sm text-[#2D2D2D] font-heading font-bold text-base px-8 py-4 rounded-full border-2 border-white/60 hover:bg-white/60 hover:scale-105 active:scale-95 transition-all duration-300"
           >
-            Conócenos
+            Ver Sensores
           </a>
         </div>
       </div>
