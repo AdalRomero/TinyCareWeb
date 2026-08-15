@@ -44,9 +44,9 @@ export default function Navbar() {
           "
         >
           <img
-            src="/Logo.svg"
+            src="/assets/images/Logo.png"
             alt="Logo TinyCare"
-            className="w-full h-full object-contain mix-blend-multiply"
+            className="w-full h-full object-contain"
             onError={(e) => {
               e.currentTarget.style.display = 'none';
               e.currentTarget.parentElement!.textContent = 'TC';

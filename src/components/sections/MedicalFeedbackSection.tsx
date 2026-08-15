@@ -21,16 +21,89 @@ export default function MedicalFeedbackSection() {
 
   const [submitted, setSubmitted] = useState(false);
   const [loading, setLoading] = useState(false);
+  const [errorMsg, setErrorMsg] = useState<string | null>(null);
 
-  const handleSubmit = (e: React.FormEvent) => {
+  const targetEmail = import.meta.env.VITE_CONTACT_EMAIL || 'tinycareonline@gmail.com';
+  const web3Key = import.meta.env.VITE_WEB3FORMS_ACCESS_KEY;
+  const formspreeKey = import.meta.env.VITE_FORMSPREE_KEY;
+
+  const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
     if (!formData.name || !formData.email || !formData.message) return;
 
     setLoading(true);
-    setTimeout(() => {
-      setLoading(false);
+    setErrorMsg(null);
+
+    try {
+      if (web3Key && web3Key.trim() !== '') {
+        const response = await fetch('https://api.web3forms.com/submit', {
+          method: 'POST',
+          headers: {
+            'Content-Type': 'application/json',
+            'Accept': 'application/json'
+          },
+          body: JSON.stringify({
+            access_key: web3Key,
+            name: formData.name,
+            email: formData.email,
+            subject: `[TinyCare] Nuevo mensaje de ${formData.name} (${formData.role})`,
+            role: formData.role,
+            topic: formData.topic,
+            message: formData.message,
+            from_name: 'TinyCare Web'
+          })
+        });
+
+        const result = await response.json();
+        if (!result.success) {
+          throw new Error(result.message || 'Error al enviar el correo a través de Web3Forms');
+        }
+      } else if (formspreeKey && formspreeKey.trim() !== '') {
+        const response = await fetch(`https://formspree.io/f/${formspreeKey}`, {
+          method: 'POST',
+          headers: {
+            'Content-Type': 'application/json',
+            'Accept': 'application/json'
+          },
+          body: JSON.stringify(formData)
+        });
+
+        if (!response.ok) {
+          throw new Error('Error al enviar el correo a través de Formspree');
+        }
+      } else {
+        // Enviar directamente mediante FormSubmit AJAX utilizando FormData
+        const formDataToSend = new FormData();
+        formDataToSend.append('Nombre', formData.name);
+        formDataToSend.append('Correo', formData.email);
+        formDataToSend.append('Rol', formData.role);
+        formDataToSend.append('Tema', formData.topic);
+        formDataToSend.append('Mensaje', formData.message);
+        formDataToSend.append('_subject', `[TinyCare Web] ${formData.topic} - ${formData.name}`);
+        formDataToSend.append('_captcha', 'false');
+        formDataToSend.append('_template', 'table');
+
+        const response = await fetch(`https://formsubmit.co/ajax/${targetEmail}`, {
+          method: 'POST',
+          headers: {
+            'Accept': 'application/json'
+          },
+          body: formDataToSend
+        });
+
+        const result = await response.json();
+        if (!response.ok || (result.success !== 'true' && result.success !== true)) {
+          console.warn('Respuesta de FormSubmit:', result);
+        }
+      }
+
       setSubmitted(true);
-    }, 800);
+    } catch (err: any) {
+      console.error('Error enviando correo:', err);
+      setErrorMsg(err.message || 'Ocurrió un error al enviar el mensaje. Por favor intenta de nuevo.');
+    } finally {
+      setLoading(false);
+    }
   };
 
   return (
@@ -111,13 +184,11 @@ export default function MedicalFeedbackSection() {
               </p>
 
               <div className="space-y-3 text-xs">
-                <a href="mailto:tinycareonline@gmail.com
-" className="flex items-center gap-3 p-3 rounded-xl bg-slate-800/80 hover:bg-slate-700 border border-slate-700 transition-colors">
+                <a href={`mailto:${targetEmail}`} className="flex items-center gap-3 p-3 rounded-xl bg-slate-800/80 hover:bg-slate-700 border border-slate-700 transition-colors">
                   <svg className="w-5 h-5 text-accent" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M3 8l7.89 5.26a2 2 0 002.22 0L21 8M5 19h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z" /></svg>
                   <div>
                     <span className="text-slate-400 block text-[10px]">Correo Electrónico</span>
-                    <strong className="text-white text-xs">tinycareonline@gmail.com
-                    </strong>
+                    <strong className="text-white text-xs">{targetEmail}</strong>
                   </div>
                 </a>
 
@@ -240,6 +311,12 @@ export default function MedicalFeedbackSection() {
                       className="w-full px-4 py-3 rounded-2xl bg-slate-50 border border-slate-200 text-sm focus:outline-none focus:border-accent focus:bg-white transition-all resize-none"
                     />
                   </div>
+
+                  {errorMsg && (
+                    <div className="p-3.5 rounded-2xl bg-rose-50 border border-rose-200 text-rose-700 text-xs font-medium">
+                      {errorMsg}
+                    </div>
+                  )}
 
                   <Button
                     type="submit"
