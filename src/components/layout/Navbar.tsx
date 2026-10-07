@@ -15,7 +15,8 @@ interface NavItem {
 
 const NAV_ITEMS: NavItem[] = [
   { label: 'Inicio', href: '#prenda' },
-  { label: 'Producto', href: '#sensores' },
+  { label: 'Sensores', href: '#sensores' },
+  { label: 'Modelos 3D', href: '#modelos-3d' },
   { label: 'Contacto', href: '#contacto' },
 ];
 

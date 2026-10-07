@@ -258,13 +258,22 @@ export default function SensorsSection() {
               </p>
             </div>
 
-            <div className="shrink-0 w-full lg:w-auto">
+            <div className="shrink-0 w-full lg:w-auto flex flex-col sm:flex-row lg:flex-col gap-3">
+              <a
+                href="#modelos-3d"
+                className="inline-flex items-center justify-center gap-2 w-full lg:w-auto bg-gradient-to-r from-primary to-rose-500 text-white font-heading font-bold text-sm px-6 py-3.5 rounded-2xl shadow-lg hover:brightness-110 transition-all duration-300"
+              >
+                <svg className="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                  <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M14 10l-2 1m0 0l-2-1m2 1v2.5M20 7l-2 1m2-1l-2-1m2 1v2.5M14 4l-2-1-2 1M4 7l2-1M4 7l2 1M4 7v2.5M12 21l-2-1m2 1l2-1m-2 1v-2.5M6 18l-2-1v-2.5M18 18l2-1v-2.5" />
+                </svg>
+                Explorar Modelos 3D
+              </a>
               <a
                 href="#contacto"
-                className="inline-flex items-center justify-center gap-2 w-full lg:w-auto bg-gradient-to-r from-accent to-teal-400 text-slate-950 font-heading font-bold text-sm px-6 py-4 rounded-2xl shadow-lg hover:brightness-110 transition-all duration-300"
+                className="inline-flex items-center justify-center gap-2 w-full lg:w-auto bg-slate-800/90 hover:bg-slate-700 text-slate-200 border border-slate-600 font-heading font-semibold text-xs px-5 py-3 rounded-2xl shadow-md transition-all duration-300"
               >
                 Darnos tu Recomendación
-                <svg className="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={2.5}>
+                <svg className="w-3.5 h-3.5" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={2}>
                   <path strokeLinecap="round" strokeLinejoin="round" d="M14 5l7 7m0 0l-7 7m7-7H3" />
                 </svg>
               </a>
